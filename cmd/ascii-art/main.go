@@ -33,7 +33,7 @@ func main() {
 	}
 
 	words := pkg.Parsenewline(input)
-	for i := 0; i < len(words); i++ {
-		pkg.Ascii_art(words[i], tolines)
+	for _, word := range words {
+		pkg.Ascii_art(word, tolines)
 	}
 }

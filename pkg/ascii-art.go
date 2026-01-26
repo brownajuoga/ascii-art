@@ -12,7 +12,7 @@ func Ascii_art(word string, filecontent []string) {
 		return
 	}
 
-	for i := 0; i < 8; i++ {
+	for i := range 8 {
 		for _, v := range word {
 			fmt.Print(filecontent[((int(v)-32)*9)+1+i])
 		}

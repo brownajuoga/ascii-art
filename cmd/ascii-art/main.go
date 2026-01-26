@@ -9,21 +9,33 @@ import (
 )
 
 func main() {
-	file, err := os.ReadFile("../../pkg/standard.txt")
-	if err != nil {
-		fmt.Println("Couldn't read file!")
-		os.Exit(1)
-		return
-	}
-	tolines := strings.Split(string(file), "\n")
-
 	input0 := os.Args
-	if len(input0) != 2 {
-		fmt.Println("Usage: <go run program> <input>")
-		os.Exit(1)
-		return
-	}
+	format := "standard"
+	delimeter := "\n"
 	input := os.Args[1]
+
+	if len(input0) != 2 {
+		if len(input0) != 3 {
+			fmt.Println("Usage: <go run program> [-s| -t] <input>")
+			os.Exit(1)
+			return
+		}
+		flag := os.Args[1]
+		input = os.Args[2]
+
+		switch flag {
+		case "-s":
+			format = "shadow"
+		case "-t":
+			format = "thinkertoy"
+			delimeter = "\r\n"
+		default:
+			fmt.Println("Usage: <go run program> [-s| -t] <input>")
+			os.Exit(1)
+			return
+		}
+	}
+
 	if input == "" {
 		return
 	}
@@ -31,6 +43,15 @@ func main() {
 		fmt.Println()
 		return
 	}
+	path := "../../pkg/" + format + ".txt"
+
+	file, err := os.ReadFile(path)
+	if err != nil {
+		fmt.Println("Couldn't read file!")
+		os.Exit(1)
+		return
+	}
+	tolines := strings.Split(string(file), delimeter)
 
 	words := pkg.Parsenewline(input)
 	for _, word := range words {

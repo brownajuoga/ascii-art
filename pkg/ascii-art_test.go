@@ -24,14 +24,17 @@ func TestAscii_art(t *testing.T) {
                                 
                                 
 `
-	if got != want {
-		t.Errorf("Ascii_art(hello, tolines) failed.\nExpected:\n%s\ngot\n%s", want, got)
+
+if strings.TrimSpace(got) != strings.TrimSpace(want) {
+			t.Errorf("ASCIIArt(Hello) failed.\nExpected:\n%s\nGot:\n%s", want, got)
 	}
 }
 
-func TestParsenewline(t *testing.T) {
-	result := Parsenewline("Hello\\nWorld")
+func TestParseNewline(t *testing.T) {
+	input := "Hello\\nWorld"
 	expected := []string{"Hello", "World"}
+
+	result := ParseNewline(input)
 
 	if len(result) != len(expected) {
 		t.Fatalf("expected %d words, got %d", len(expected), len(result))

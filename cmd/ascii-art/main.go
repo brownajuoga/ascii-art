@@ -54,7 +54,22 @@ func main() {
 	tolines := strings.Split(string(file), delimeter)
 
 	words := pkg.Parsenewline(input)
-	for _, word := range words {
+
+	onlynewlines := true
+	for _, v := range words{
+		if v != ""{
+			onlynewlines = false
+			break
+		}
+	}
+	if onlynewlines{
+		for i := 0; i < len(words)-1; i++{
+			fmt.Println()
+		}
+	}else{
+		for _, word := range words {
 		pkg.Ascii_art(word, tolines)
 	}
+	}
+
 }

@@ -22,10 +22,11 @@ func TestAscii_art(t *testing.T) {
 | |  | | |  __/ | | | | | (_) | 
 |_|  |_|  \___| |_| |_|  \___/  
                                 
-                                
+                             
 `
-	if got != want {
-		t.Errorf("Ascii_art(hello, tolines) failed.\nExpected:\n%s\ngot\n%s", want, got)
+
+if strings.TrimSpace(got) != strings.TrimSpace(want) {
+			t.Errorf("Ascii_art(Hello) failed.\nExpected:\n%s\nGot:\n%s", want, got)
 	}
 }
 

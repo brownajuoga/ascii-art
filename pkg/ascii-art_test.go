@@ -28,3 +28,12 @@ func TestAscii_art(t *testing.T) {
 		t.Errorf("Ascii_art(hello, tolines) failed.\nExpected:\n%s\ngot\n%s", want, got)
 	}
 }
+
+func TestParsenewline(t *testing.T) {
+	result := Parsenewline("Hello\\nWorld")
+	expected := []string{"Hello", "World"}
+
+	if result[0] != expected[0] || result[1] != expected[1] {
+		t.Errorf("Parsenewline('Hello\\nWorld', tolines) failed. Expected: %v\ngot: %s", expected, result)
+	}
+}

@@ -33,7 +33,13 @@ func TestParsenewline(t *testing.T) {
 	result := Parsenewline("Hello\\nWorld")
 	expected := []string{"Hello", "World"}
 
-	if result[0] != expected[0] || result[1] != expected[1] {
-		t.Errorf("Parsenewline('Hello\\nWorld', tolines) failed. Expected: %v\ngot: %s", expected, result)
+	if len(result) != len(expected) {
+		t.Fatalf("expected %d words, got %d", len(expected), len(result))
+	}
+
+	for i := range expected {
+		if result[i] != expected[i] {
+			t.Errorf("expected %q, got %q", expected[i], result[i])
+		}
 	}
 }

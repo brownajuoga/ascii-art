@@ -56,20 +56,19 @@ func main() {
 	words := pkg.Parsenewline(input)
 
 	onlynewlines := true
-	for _, v := range words{
-		if v != ""{
+	for _, v := range words {
+		if v != "" {
 			onlynewlines = false
 			break
 		}
 	}
-	if onlynewlines{
-		for i := 0; i < len(words)-1; i++{
+	if onlynewlines {
+		for i := 0; i < len(words)-1; i++ {
 			fmt.Println()
 		}
-	}else{
+	} else {
 		for _, word := range words {
-		pkg.Ascii_art(word, tolines)
+			fmt.Print(pkg.Ascii_art(word, tolines))
+		}
 	}
-	}
-
 }

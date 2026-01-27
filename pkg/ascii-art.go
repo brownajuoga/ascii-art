@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func Ascii_art(word string, filecontent []string) string {
+func ASCIIArt(word string, filecontent []string) string {
 	var lines strings.Builder
 	if word == "" {
 		return "\n"
@@ -20,7 +20,7 @@ func Ascii_art(word string, filecontent []string) string {
 	return lines.String()
 }
 
-func Parsenewline(input string) []string {
+func ParseNewline(input string) []string {
 	words := strings.Split(input, "\\n")
 	return words
 }

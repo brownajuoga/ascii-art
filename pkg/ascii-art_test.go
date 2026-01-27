@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestAscii_art(t *testing.T) {
+func TestASCIIArt(t *testing.T) {
 	file, err := os.ReadFile("./standard.txt")
 	if err != nil {
 		t.Error(err.Error())
@@ -14,7 +14,7 @@ func TestAscii_art(t *testing.T) {
 	}
 	tolines := strings.Split(string(file), "\n")
 
-	got := Ascii_art("Hello", tolines)
+	got := ASCIIArt("Hello", tolines)
 	want := ` _    _          _   _          
 | |  | |        | | | |         
 | |__| |   ___  | | | |   ___   
@@ -26,15 +26,15 @@ func TestAscii_art(t *testing.T) {
 `
 
 if strings.TrimSpace(got) != strings.TrimSpace(want) {
-			t.Errorf("Ascii_art(Hello) failed.\nExpected:\n%s\nGot:\n%s", want, got)
+			t.Errorf("ASCIIArt(Hello) failed.\nExpected:\n%s\nGot:\n%s", want, got)
 	}
 }
 
-func TestParsenewline(t *testing.T) {
+func TestParseNewline(t *testing.T) {
 	input := "Hello\\nWorld"
 	expected := []string{"Hello", "World"}
 
-	result := Parsenewline(input)
+	result := ParseNewline(input)
 
 	if len(result) != len(expected) {
 		t.Fatalf("expected %d words, got %d", len(expected), len(result))

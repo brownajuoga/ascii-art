@@ -53,7 +53,7 @@ func main() {
 	}
 	tolines := strings.Split(string(file), delimeter)
 
-	words := pkg.Parsenewline(input)
+	words := pkg.ParseNewline(input)
 
 	onlynewlines := true
 	for _, v := range words {
@@ -68,7 +68,7 @@ func main() {
 		}
 	} else {
 		for _, word := range words {
-			fmt.Print(pkg.Ascii_art(word, tolines))
+			fmt.Print(pkg.ASCIIArt(word, tolines))
 		}
 	}
 }

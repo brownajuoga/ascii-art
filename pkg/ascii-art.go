@@ -2,22 +2,22 @@
 package pkg
 
 import (
-	"fmt"
 	"strings"
 )
 
-func Ascii_art(word string, filecontent []string) {
+func Ascii_art(word string, filecontent []string) string {
+	var lines strings.Builder
 	if word == "" {
-		fmt.Println()
-		return
+		return "\n"
 	}
 
 	for i := range 8 {
 		for _, v := range word {
-			fmt.Print(filecontent[((int(v)-32)*9)+1+i])
+			lines.WriteString((filecontent[((int(v)-32)*9)+1+i]))
 		}
-		fmt.Println()
+		lines.WriteString("\n")
 	}
+	return lines.String()
 }
 
 func Parsenewline(input string) []string {
